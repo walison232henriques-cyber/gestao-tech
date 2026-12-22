@@ -1,0 +1,221 @@
+:root{
+    --bg:#01040d;
+    --bg2:#030a1e;
+    --panel:rgba(8,25,54,.72);
+    --panel2:rgba(6,18,40,.88);
+    --line:rgba(34,211,238,.28);
+    --line-soft:rgba(56,189,248,.16);
+    --cyan:#22d3ee;
+    --cyan-bright:#67e8f9;
+    --blue:#0ea5e9;
+    --blue-deep:#0369a1;
+    --text:#f0f9ff;
+    --muted:#a8c6e0;
+    --muted2:#7ea6c6;
+    --wa:#22c55e;
+    --wa-dark:#16a34a;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(900px 520px at 85% -5%, rgba(14,165,233,.28), transparent 60%),
+      radial-gradient(760px 480px at -10% 28%, rgba(34,211,238,.14), transparent 55%),
+      radial-gradient(820px 560px at 110% 78%, rgba(2,132,199,.18), transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 46%, var(--bg) 100%);
+    color:var(--text);
+    line-height:1.55;
+    overflow-x:hidden;
+    padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  /* circuit grid backdrop */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(56,189,248,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,.05) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 78%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 78%);
+  }
+  .wrap{position:relative; z-index:1; width:min(1120px,100% - 32px); margin-inline:auto}
+  a{color:inherit}
+  img{max-width:100%; display:block}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:22px 0 8px; text-align:center}
+  .logo-frame{
+    position:relative; border-radius:24px; overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:0 0 0 1px rgba(2,12,30,.9), 0 0 42px rgba(14,165,233,.35), 0 24px 60px rgba(0,0,0,.55);
+    background:#020617;
+  }
+  .logo-frame img{width:100%; height:auto}
+  .logo-frame::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg, transparent 62%, rgba(1,4,13,.55) 100%);
+  }
+  .hero-copy{max-width:760px; margin:30px auto 0; padding-inline:4px}
+  .hero h1{
+    font-family:"Orbitron","Sora",sans-serif;
+    font-size:clamp(1.55rem, 5.6vw, 2.7rem);
+    line-height:1.18; letter-spacing:.01em; margin:0 0 14px; font-weight:700;
+    text-wrap:balance;
+  }
+  .hero h1 .neon{
+    color:var(--cyan-bright);
+    text-shadow:0 0 18px rgba(34,211,238,.75), 0 0 46px rgba(14,165,233,.45);
+  }
+  .hero p.lead{margin:0 auto; color:var(--muted); font-size:clamp(1rem,2.6vw,1.13rem); max-width:620px; text-wrap:balance}
+  .hero-cta{margin-top:26px; display:flex; flex-direction:column; align-items:center; gap:14px}
+  .btn-wa{
+    display:inline-flex; align-items:center; justify-content:center; gap:11px;
+    min-height:58px; padding:14px 24px; border-radius:999px;
+    background:linear-gradient(180deg,#2ee06f, var(--wa-dark));
+    color:#04150a; font-weight:700; font-size:clamp(.88rem,4vw,1.02rem); text-decoration:none;
+    white-space:nowrap; text-align:center;
+    box-shadow:0 0 26px rgba(34,197,94,.45), 0 12px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.45);
+    transition:transform .18s ease, box-shadow .18s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn-wa:hover{transform:translateY(-2px); box-shadow:0 0 36px rgba(34,197,94,.6), 0 16px 34px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.45)}
+  .btn-wa:active{transform:translateY(0) scale(.985)}
+  .btn-wa svg{flex:none}
+  .price-pill{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:8px 16px; border-radius:999px;
+    border:1px solid var(--line); background:rgba(8,47,73,.55);
+    color:var(--cyan-bright); font-size:.9rem; font-weight:600; letter-spacing:.02em;
+    box-shadow:inset 0 0 18px rgba(14,165,233,.18);
+  }
+  .price-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+  /* quick chips */
+  .chips{margin:30px auto 0; display:flex; flex-wrap:wrap; justify-content:center; gap:9px; max-width:820px; padding:0; list-style:none}
+  .chips li{
+    padding:8px 15px; border-radius:999px; font-size:.88rem; font-weight:600; color:#dbeafe;
+    border:1px solid var(--line-soft); background:rgba(7,26,52,.65);
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:52px 0 6px}
+  .sec-head{text-align:center; max-width:680px; margin:0 auto 28px; padding-inline:4px}
+  .sec-head h2{
+    font-family:"Orbitron","Sora",sans-serif; font-weight:700;
+    font-size:clamp(1.3rem,4.4vw,2rem); line-height:1.25; margin:0 0 10px; text-wrap:balance;
+  }
+  .sec-head p{margin:0; color:var(--muted)}
+  .rule{width:120px;height:2px;margin:16px auto 0;border-radius:2px;
+    background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+    box-shadow:0 0 14px rgba(34,211,238,.8)}
+
+  /* functions grid */
+  .grid{display:grid; grid-template-columns:1fr; gap:14px}
+  @media(min-width:620px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)} .grid .card:last-child{grid-column:2}}
+  .card{
+    position:relative; border-radius:var(--radius); padding:24px 22px 22px;
+    background:linear-gradient(160deg, var(--panel), var(--panel2));
+    border:1px solid var(--line-soft);
+    box-shadow:inset 0 1px 0 rgba(125,211,252,.12), 0 14px 34px rgba(0,0,0,.35);
+    overflow:hidden;
+  }
+  .card::before{
+    content:""; position:absolute; top:0; left:22px; right:22px; height:1px;
+    background:linear-gradient(90deg,transparent,rgba(103,232,249,.75),transparent);
+  }
+  .icon{
+    width:52px;height:52px;border-radius:15px; display:grid; place-items:center; margin-bottom:16px;
+    color:var(--cyan-bright);
+    background:radial-gradient(circle at 32% 28%, rgba(103,232,249,.28), rgba(3,105,161,.22) 70%);
+    border:1px solid var(--line);
+    box-shadow:0 0 20px rgba(14,165,233,.35), inset 0 0 14px rgba(34,211,238,.18);
+  }
+  .card h3{margin:0 0 7px; font-size:1.08rem; font-weight:700; letter-spacing:.01em}
+  .card p{margin:0; color:var(--muted); font-size:.95rem}
+
+  /* for whom */
+  .duo{display:grid; grid-template-columns:1fr; gap:14px}
+  @media(min-width:720px){.duo{grid-template-columns:1fr 1fr}}
+  .audience{
+    border-radius:var(--radius); padding:28px 26px;
+    border:1px solid var(--line-soft);
+    background:
+      radial-gradient(420px 200px at 85% -20%, rgba(14,165,233,.30), transparent 65%),
+      linear-gradient(160deg, var(--panel), var(--panel2));
+    box-shadow:0 14px 34px rgba(0,0,0,.35);
+  }
+  .audience .tag{
+    font-family:"Orbitron","Sora",sans-serif; font-size:.72rem; font-weight:700;
+    letter-spacing:.22em; text-transform:uppercase; color:var(--cyan-bright);
+    text-shadow:0 0 12px rgba(34,211,238,.6);
+  }
+  .audience h3{margin:10px 0 8px; font-size:1.3rem; line-height:1.3}
+  .audience p{margin:0; color:var(--muted); font-size:.97rem}
+  .audience ul{margin:16px 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:8px}
+  .audience li{font-size:.85rem; font-weight:600; color:#dbeafe; padding:6px 12px; border-radius:999px; border:1px solid var(--line-soft); background:rgba(7,26,52,.6)}
+
+  /* final CTA */
+  .final{
+    margin:56px 0 0; text-align:center; border-radius:26px; padding:42px 24px 40px;
+    border:1px solid var(--line);
+    background:
+      radial-gradient(560px 260px at 50% -30%, rgba(34,211,238,.30), transparent 65%),
+      linear-gradient(165deg, rgba(8,32,66,.9), rgba(3,10,28,.95));
+    box-shadow:0 0 44px rgba(14,165,233,.28), 0 24px 54px rgba(0,0,0,.5);
+  }
+  .final h2{font-family:"Orbitron","Sora",sans-serif; font-size:clamp(1.3rem,4.6vw,2.05rem); line-height:1.28; margin:0 0 12px; text-wrap:balance}
+  .final p{margin:0 auto 8px; color:var(--muted); max-width:540px; text-wrap:balance}
+  .final .price{color:var(--cyan-bright); font-weight:700}
+  .final .btn-wa{margin-top:20px; width:min(100%,420px)}
+
+  footer{padding:34px 0 10px; text-align:center; color:var(--muted2); font-size:.88rem}
+  footer .brand{font-family:"Orbitron","Sora",sans-serif; letter-spacing:.14em; font-size:.78rem; color:#bae6fd; margin-bottom:6px}
+  footer p{margin:0}
+
+  /* sticky mobile CTA */
+  .sticky-cta{
+    position:fixed; left:0; right:0; bottom:0; z-index:20;
+    padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:linear-gradient(180deg, rgba(1,4,13,0), rgba(1,4,13,.88) 34%);
+  }
+  .sticky-cta .btn-wa{width:100%; min-height:56px}
+  @media(min-width:820px){ .sticky-cta{display:none} body{padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))} }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .price-pill .dot{animation:none}
+    .btn-wa{transition:none}
+  }
+
+/* ---------- ANIMAÇÕES AO ROLAR ---------- */
+.revelar{opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease}
+.revelar.visivel{opacity:1; transform:none}
+.card, .btn, a{transition:transform .25s ease, box-shadow .25s ease}
+.card:hover{transform:translateY(-5px)}
+.btn:hover, a.btn:hover{transform:translateY(-2px)}
+.btn:active, a.btn:active{transform:scale(.97)}
+@keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.logo-frame{animation:flutuar 6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){
+  .revelar{opacity:1; transform:none; transition:none}
+  .logo-frame{animation:none}
+}
+
+
+/* ---------- SELO GRUPO AFL ---------- */
+.selo-grupo{
+  text-align:center; padding:36px 16px 20px; margin-top:40px;
+  border-top:1px solid var(--line-soft);
+}
+.selo-grupo img{
+  width:150px; height:150px; object-fit:cover; border-radius:50%;
+  margin:0 auto 10px; border:2px solid var(--line);
+  box-shadow:0 0 28px rgba(124,58,237,.35);
+}
+.selo-grupo p{color:var(--muted); font-size:14px; margin:0}
+.selo-grupo strong{color:var(--text)}
