@@ -219,3 +219,10 @@
 }
 .selo-grupo p{color:var(--muted); font-size:14px; margin:0}
 .selo-grupo strong{color:var(--text)}
+
+/* ---------- GALERIA DE TELAS ---------- */
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.galeria figure{margin:0}
+.galeria img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line-soft);box-shadow:0 14px 34px rgba(0,0,0,.35);transition:transform .35s ease}
+.galeria figure:hover img{transform:translateY(-6px)}
+.galeria figcaption{text-align:center;color:var(--muted);font-size:15px;margin-top:10px}
