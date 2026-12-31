@@ -31,10 +31,10 @@ document.querySelectorAll("section, .card, h1, h2, .hero").forEach((elemento, in
           var ro = outro.getBoundingClientRect();
           var dist = Math.hypot(e.clientX - (ro.left + ro.width / 2), e.clientY - (ro.top + ro.height / 2));
           var forca = Math.max(0, 1 - dist / 280);
-          outro.style.setProperty("--ms", (1 + forca * 0.055).toFixed(3));
+          outro.style.setProperty("--ms", (1 + forca * 0.09).toFixed(3));
           if (outro === item) {
-            outro.style.setProperty("--mx", (dx * 6).toFixed(1) + "px");
-            outro.style.setProperty("--my", (dy * 5 - 2).toFixed(1) + "px");
+            outro.style.setProperty("--mx", (dx * 9).toFixed(1) + "px");
+            outro.style.setProperty("--my", (dy * 7 - 3).toFixed(1) + "px");
           }
         });
       });
@@ -47,4 +47,16 @@ document.querySelectorAll("section, .card, h1, h2, .hero").forEach((elemento, in
       });
     });
   });
+})();
+
+// Galeria: clique amplia a tela
+(function () {
+  var caixa = document.getElementById("lightbox");
+  if (!caixa) return;
+  var img = caixa.querySelector("img");
+  document.querySelectorAll(".galeria figure img").forEach(function (mini) {
+    mini.addEventListener("click", function () { img.src = mini.src; img.alt = mini.alt; caixa.hidden = false; });
+  });
+  caixa.addEventListener("click", function () { caixa.hidden = true; img.removeAttribute("src"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") caixa.hidden = true; });
 })();
