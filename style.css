@@ -266,3 +266,7 @@ section[id],h2[id]{scroll-margin-top:118px}
 .lightbox[hidden]{display:none}
 .lightbox img{max-width:min(1200px,96vw);max-height:90vh;border-radius:16px;border:1px solid var(--line)}
 .lightbox-fechar{position:absolute;top:16px;right:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(6,18,40,.9);color:var(--text);font-size:26px;cursor:pointer}
+
+/* Hover legível do CTA do menu */
+.menu-flutuante a.menu-cta:hover{background:#16a34a;color:#ffffff}
+.menu-flutuante a.menu-cta:focus-visible{background:#16a34a;color:#ffffff;outline:3px solid #fff;outline-offset:2px}
